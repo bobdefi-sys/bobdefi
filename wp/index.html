@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0E13">
+<meta name="description" content="Download the official BOB DEFI Whitepaper v1.2.0 in 9 languages.">
+<title>BOB DEFI 白皮书 · 官方下载</title>
+<link rel="icon" href="./icon-mark.svg">
+<style>
+:root{
+  --bg:#0B0E13;--card:#141922;--yellow:#FFD22B;--text:#E9EDF4;--muted:#8B95A7;
+  --border:rgba(255,255,255,.08);--maxw:1080px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",
+    "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Noto Sans JP",
+    "Noto Sans KR","Noto Sans Thai","Leelawadee UI",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(760px 420px at 50% -8%, rgba(255,210,43,.13), transparent 62%),
+    radial-gradient(620px 380px at 108% 106%, rgba(255,210,43,.07), transparent 60%);
+}
+body>*{position:relative;z-index:1}
+
+/* Header */
+.header{
+  position:sticky;top:0;z-index:50;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top));
+  background:rgba(11,14,19,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.header-inner{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;flex:0 0 auto}
+.brand-logo{width:38px;height:38px;display:block;flex:0 0 auto;object-fit:contain}
+.brand-name{font-size:17px;font-weight:800;letter-spacing:.09em}
+
+/* Language Switcher */
+.lang-switcher{position:relative;flex:0 0 auto}
+.lang-trigger{
+  display:inline-flex;align-items:center;gap:8px;padding:7px 11px 7px 9px;border-radius:999px;
+  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);color:var(--text);
+  font:inherit;font-size:13px;font-weight:600;cursor:pointer;
+  transition:border-color .2s ease,background .2s ease;
+}
+.lang-trigger:hover,.lang-switcher.open .lang-trigger{border-color:rgba(255,210,43,.42);background:rgba(255,255,255,.08)}
+.lang-trigger:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.lang-trigger-code{
+  display:inline-grid;place-items:center;min-width:28px;height:22px;padding:0 5px;border-radius:6px;
+  background:rgba(255,210,43,.14);border:1px solid rgba(255,210,43,.26);color:var(--yellow);
+  font-size:10px;font-weight:800;letter-spacing:.04em;
+}
+.lang-trigger-name{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lang-trigger .chev{color:var(--muted);flex:0 0 auto;transition:transform .2s ease}
+.lang-switcher.open .lang-trigger .chev{transform:rotate(180deg)}
+.lang-menu{
+  position:absolute;top:calc(100% + 8px);right:0;width:min(280px,calc(100vw - 32px));
+  max-height:min(64vh,420px);overflow-y:auto;padding:6px;background:#141922;
+  border:1px solid rgba(255,255,255,.1);border-radius:16px;
+  box-shadow:0 24px 60px -12px rgba(0,0,0,.92),0 0 0 1px rgba(255,255,255,.03);
+  opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-6px) scale(.98);
+  transform-origin:top right;transition:opacity .18s ease,transform .18s ease,visibility .18s;
+  z-index:100;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent;
+}
+.lang-switcher.open .lang-menu{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+.lang-menu::-webkit-scrollbar{width:6px}
+.lang-menu::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:999px}
+.lang-option{
+  display:flex;align-items:center;gap:10px;width:100%;padding:10px;border-radius:10px;
+  background:transparent;border:1px solid transparent;color:var(--text);font:inherit;
+  font-size:13.5px;text-align:left;cursor:pointer;transition:background .16s ease,border-color .16s ease;
+}
+.lang-option:hover{background:rgba(255,255,255,.06)}
+.lang-option:focus-visible{outline:2px solid var(--yellow);outline-offset:-2px}
+.lang-option.is-selected{background:rgba(255,210,43,.08);border-color:rgba(255,210,43,.3)}
+.lang-option-code{
+  flex:0 0 auto;display:inline-grid;place-items:center;min-width:30px;height:22px;padding:0 6px;
+  border-radius:6px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);
+  color:#9AA5B8;font-size:10px;font-weight:800;letter-spacing:.04em;
+}
+.lang-option.is-selected .lang-option-code{background:rgba(255,210,43,.14);border-color:rgba(255,210,43,.28);color:var(--yellow)}
+.lang-option-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.lang-option-check{flex:0 0 auto;color:var(--yellow);opacity:0;transition:opacity .16s ease}
+.lang-option.is-selected .lang-option-check{opacity:1}
+
+/* Hero */
+.hero{max-width:var(--maxw);margin:0 auto;padding:28px 20px 36px;display:flex;flex-direction:column;align-items:center;gap:30px;text-align:center}
+.cover{
+  width:min(230px,58vw);aspect-ratio:3/4;border-radius:16px;position:relative;overflow:hidden;isolation:isolate;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  background:linear-gradient(155deg,#1D2432 0%,#10141C 55%,#0A0D12 100%);
+  border:1px solid rgba(255,210,43,.22);
+  box-shadow:0 40px 70px -30px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.03),inset 0 1px 0 rgba(255,255,255,.06);
+}
+.cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;background:linear-gradient(90deg,rgba(255,255,255,.09),rgba(255,255,255,0));border-right:1px solid rgba(255,255,255,.04)}
+.cover::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 80% at 50% 0%,rgba(255,210,43,.18),transparent 62%)}
+.cover-logo{width:86px;height:86px;display:block;object-fit:contain}
+.cover-line{width:44px;height:3px;border-radius:2px;background:var(--yellow);opacity:.85}
+.cover-title{font-size:12px;letter-spacing:.28em;font-weight:700;color:#9AA5B8;text-indent:.28em}
+.cover-ver{font-size:11px;letter-spacing:.1em;color:#5F6B7D}
+.hero-text{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:600px}
+.badge{
+  display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;
+  background:rgba(255,210,43,.1);border:1px solid rgba(255,210,43,.28);color:var(--yellow);
+  font-size:12.5px;font-weight:700;letter-spacing:.06em;
+}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--yellow);box-shadow:0 0 10px var(--yellow)}
+.hero-title{
+  margin:0;font-size:clamp(30px,8.5vw,54px);font-weight:800;letter-spacing:-.02em;line-height:1.12;
+  background:linear-gradient(180deg,#FFFFFF 28%,#FFD22B 135%);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-desc{margin:0;font-size:15.5px;color:var(--muted);line-height:1.75}
+.meta{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{
+  font-size:12.5px;color:var(--muted);padding:5px 12px;border-radius:8px;
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07);white-space:nowrap;
+}
+.btn-primary{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:340px;
+  padding:16px 28px;margin-top:4px;border-radius:14px;
+  background:linear-gradient(180deg,#FFE066,#FFC700);color:#14181F;
+  font-size:16px;font-weight:800;text-decoration:none;
+  box-shadow:0 14px 34px -12px rgba(255,199,0,.7);
+  transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 40px -12px rgba(255,199,0,.85);filter:brightness(1.04)}
+.btn-primary:active{transform:translateY(0)}
+
+/* Sections */
+.section{max-width:var(--maxw);margin:0 auto;padding:0 20px 52px}
+section[id]{scroll-margin-top:84px}
+.section-head{text-align:center;margin-bottom:24px}
+.section-title{margin:0 0 8px;font-size:clamp(21px,5.6vw,30px);font-weight:800;letter-spacing:-.01em}
+.section-desc{margin:0;font-size:14.5px;color:var(--muted)}
+
+/* Language cards */
+.lang-grid{display:grid;gap:12px;grid-template-columns:1fr}
+.lang-card{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 17px;
+  border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+  border:1px solid var(--border);text-decoration:none;color:inherit;
+  transition:border-color .2s ease,background .2s ease,transform .2s ease;
+}
+.lang-card:hover,.lang-card:focus-visible{border-color:rgba(255,210,43,.5);background:rgba(255,210,43,.07);transform:translateY(-2px);outline:none}
+.lang-card.is-current{border-color:rgba(255,210,43,.42);background:rgba(255,210,43,.06)}
+.lang-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.lang-native{font-size:16px;font-weight:700;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lang-sub{font-size:11.5px;letter-spacing:.08em;color:#6E7A8D;font-weight:600}
+.lang-arrow{
+  flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  color:var(--yellow);background:rgba(255,210,43,.12);border:1px solid rgba(255,210,43,.3);
+  transition:background .2s ease,color .2s ease,border-color .2s ease;
+}
+.lang-card:hover .lang-arrow,.lang-card:focus-visible .lang-arrow{background:var(--yellow);border-color:var(--yellow);color:#14181F}
+
+/* Features */
+.feature-grid{display:grid;gap:14px;grid-template-columns:1fr}
+.feature{padding:22px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--border)}
+.feature-icon{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;margin-bottom:14px;
+  color:var(--yellow);background:rgba(255,210,43,.1);border:1px solid rgba(255,210,43,.25);
+}
+.feature h3{margin:0 0 6px;font-size:16px;font-weight:700}
+.feature p{margin:0;font-size:14px;line-height:1.72;color:var(--muted)}
+
+/* Footer */
+.footer{border-top:1px solid rgba(255,255,255,.06);padding:32px 20px calc(34px + env(safe-area-inset-bottom));text-align:center}
+.footer-inner{max-width:var(--maxw);margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:14px}
+.footer-brand{display:flex;align-items:center;gap:9px}
+.footer-logo{width:30px;height:30px;display:block;object-fit:contain}
+.footer-name{font-size:15px;font-weight:800;letter-spacing:.09em}
+.footer-copy{margin:0;font-size:12.5px;color:#66718A}
+
+@media (max-width:380px){
+  .header-inner{gap:8px}
+  .lang-trigger{gap:6px;padding:6px 9px}
+  .lang-trigger-name{max-width:58px;font-size:12px}
+  .lang-trigger-code{min-width:26px;height:20px;font-size:9.5px}
+}
+@media (min-width:560px){.lang-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:720px){.feature-grid{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:820px){
+  .hero{flex-direction:row;justify-content:center;align-items:center;text-align:left;gap:64px;padding:72px 24px 80px}
+  .hero-text{align-items:flex-start;max-width:640px}
+  .meta{justify-content:flex-start}
+  .btn-primary{width:auto;max-width:none}
+  .cover{width:262px}
+  .cover-logo{width:100px;height:100px}
+}
+@media (min-width:900px){.lang-grid{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a class="brand" href="#top">
+      <img class="brand-logo" src="./icon-mark.svg" alt="BOB DEFI logo">
+      <span class="brand-name">BOB DEFI</span>
+    </a>
+
+    <div class="lang-switcher" id="langSwitcher">
+      <button class="lang-trigger" id="langTrigger" type="button"
+              aria-haspopup="listbox" aria-expanded="false" aria-controls="langMenu" aria-label="Language">
+        <span class="lang-trigger-code" id="langTriggerCode">ZH</span>
+        <span class="lang-trigger-name" id="langTriggerName">简体中文</span>
+        <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 9l6 6 6-6"/>
+        </svg>
+      </button>
+      <div class="lang-menu" id="langMenu" role="listbox" aria-label="Language"></div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="cover">
+      <img class="cover-logo" src="./icon-mark.svg" alt="">
+      <div class="cover-line"></div>
+      <div class="cover-title">WHITEPAPER</div>
+      <div class="cover-ver">v1.2.0 · 2026</div>
+    </div>
+
+    <div class="hero-text">
+      <span class="badge" data-i18n="heroBadge">技术规格与机制说明</span>
+      <h1 class="hero-title" data-i18n="heroTitle">BOB DEFI 白皮书</h1>
+      <p class="hero-desc" data-i18n="heroDesc">
+        BOB DEFI 白皮书 v1.2.0，涵盖 Genesis 股东、套餐经济、RBS 稳定模块、BOB 代币经济与合规披露。
+      </p>
+
+      <div class="meta">
+        <span class="chip" data-i18n="metaVersion">版本 1.2.0</span>
+        <span class="chip" data-i18n="metaDate">2026 年 12 月 12 日</span>
+        <span class="chip" id="metaSize">PDF · v1.2.0</span>
+      </div>
+
+      <a class="btn-primary" id="primaryDownload" href="./BOB%20DEFI%20%E7%99%BD%E7%9A%AE%E4%B9%A6%20v1.2.0.pdf" download>
+        <span data-i18n="btnPrimary">下载白皮书</span>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v13"/><path d="M6 11l6 6 6-6"/><path d="M5 21h14"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" id="languages">
+    <div class="section-head">
+      <h2 class="section-title" data-i18n="secTitle">选择语言版本</h2>
+      <p class="section-desc" data-i18n="secDesc">提供 9 种语言版本，选择您熟悉的语言开始阅读。</p>
+    </div>
+    <div class="lang-grid" id="langGrid"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 class="section-title" data-i18n="featuresTitle">本白皮书包含</h2>
+    </div>
+
+    <div class="feature-grid">
+      <article class="feature">
+        <div class="feature-icon">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/>
+          </svg>
+        </div>
+        <h3 data-i18n="f1t">技术规格与合约架构</h3>
+        <p data-i18n="f1d">合约职责、数据流与只读关系约束。</p>
+      </article>
+
+      <article class="feature">
+        <div class="feature-icon">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <ellipse cx="12" cy="6" rx="8" ry="3.2"/>
+            <path d="M4 6v6c0 1.77 3.58 3.2 8 3.2s8-1.43 8-3.2V6"/>
+            <path d="M4 12v6c0 1.77 3.58 3.2 8 3.2s8-1.43 8-3.2v-6"/>
+          </svg>
+        </div>
+        <h3 data-i18n="f2t">代币经济与解锁</h3>
+        <p data-i18n="f2d">固定供应、分配表、解锁与卖出滑点费。</p>
+      </article>
+
+      <article class="feature">
+        <div class="feature-icon">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/>
+            <circle cx="12" cy="10" r="2.6"/>
+          </svg>
+        </div>
+        <h3 data-i18n="f3t">RBS、LP 通缩与风险披露</h3>
+        <p data-i18n="f3d">目标机制、地址隔离、治理参数与法律声明。</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img class="footer-logo" src="./icon-mark.svg" alt="">
+      <span class="footer-name">BOB DEFI</span>
+    </div>
+    <p class="footer-copy" data-i18n="footer">© 2026 BOB DEFI · 保留所有权利</p>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   1. 文件配置：把其余 7 个文件名改成实际文件名即可
+   sizeMB: 例如 2.4，页面会显示 2.4 MB；没有就保持 null
+   ========================================================= */
+const BASE_PATH = './'; // 如果 PDF 在 downloads 目录，改成 './downloads/'
+
+const FILES = {
+  'zh-CN': { file:'BOB DEFI 白皮书 v1.2.0.pdf', pages:null, sizeMB:null },
+  'zh-TW': { file:'BOB DEFI 白皮書 v1.2.0.pdf', pages:null, sizeMB:null },
+  'en':    { file:'BOB DEFI Whitepaper v1.2.0.pdf', pages:null, sizeMB:null },
+  'ja':    { file:'BOB DEFI ホワイトペーパー v1.2.0.pdf', pages:null, sizeMB:null },
+  'ko':    { file:'BOB DEFI 백서 v1.2.0.pdf', pages:21, sizeMB:null },
+  'vi':    { file:'BOB DEFI Sách trắng v1.2.0.pdf', pages:23, sizeMB:null },
+  'id':    { file:'BOB DEFI Buku Putih v1.2.0.pdf', pages:null, sizeMB:null },
+  'th':    { file:'BOB DEFI สมุดปกขาว v1.2.0.pdf', pages:null, sizeMB:null },
+  'fil':   { file:'BOB DEFI Whitepaper (Filipino) v1.2.0.pdf', pages:null, sizeMB:null }
+};
+
+const LANGS = [
+  { code:'zh-CN', native:'简体中文', short:'ZH' },
+  { code:'zh-TW', native:'繁體中文', short:'ZH' },
+  { code:'en',    native:'English', short:'EN' },
+  { code:'ja',    native:'日本語', short:'JA' },
+  { code:'ko',    native:'한국어', short:'KO' },
+  { code:'vi',    native:'Tiếng Việt', short:'VI' },
+  { code:'id',    native:'Bahasa Indonesia', short:'ID' },
+  { code:'th',    native:'ไทย', short:'TH' },
+  { code:'fil',   native:'Filipino', short:'FIL' }
+];
+
+/* =========================================================
+   2. 9 语言文案
+   ========================================================= */
+const I18N = {
+  'zh-CN': {
+    pageTitle:'BOB DEFI 白皮书 · 官方下载',
+    heroBadge:'技术规格与机制说明',
+    heroTitle:'BOB DEFI 白皮书',
+    heroDesc:'BOB DEFI 白皮书 v1.2.0，涵盖 Genesis 股东、套餐经济、RBS 稳定模块、BOB 代币经济与合规披露。',
+    metaVersion:'版本 1.2.0',
+    metaDate:'2026 年 12 月 12 日',
+    btnPrimary:'下载白皮书',
+    secTitle:'选择语言版本',
+    secDesc:'提供 9 种语言版本，选择您熟悉的语言开始阅读。',
+    featuresTitle:'本白皮书包含',
+    f1t:'技术规格与合约架构',
+    f1d:'合约职责、数据流与只读关系约束。',
+    f2t:'代币经济与解锁',
+    f2d:'固定供应、分配表、解锁与卖出滑点费。',
+    f3t:'RBS、LP 通缩与风险披露',
+    f3d:'目标机制、地址隔离、治理参数与法律声明。',
+    footer:'© 2026 BOB DEFI · 保留所有权利',
+    pageUnit:'页'
+  },
+  'zh-TW': {
+    pageTitle:'BOB DEFI 白皮書 · 官方下載',
+    heroBadge:'技術規格與機制說明',
+    heroTitle:'BOB DEFI 白皮書',
+    heroDesc:'BOB DEFI 白皮書 v1.2.0，涵蓋 Genesis 股東、套餐經濟、RBS 穩定模組、BOB 代幣經濟與合規披露。',
+    metaVersion:'版本 1.2.0',
+    metaDate:'2026 年 12 月 12 日',
+    btnPrimary:'下載白皮書',
+    secTitle:'選擇語言版本',
+    secDesc:'提供 9 種語言版本，選擇您熟悉的語言開始閱讀。',
+    featuresTitle:'本白皮書包含',
+    f1t:'技術規格與合約架構',
+    f1d:'合約職責、資料流與唯讀關係約束。',
+    f2t:'代幣經濟與解鎖',
+    f2d:'固定供應、分配表、解鎖與賣出滑點費。',
+    f3t:'RBS、LP 通縮與風險揭露',
+    f3d:'目標機制、地址隔離、治理參數與法律聲明。',
+    footer:'© 2026 BOB DEFI · 保留所有權利',
+    pageUnit:'頁'
+  },
+  'en': {
+    pageTitle:'BOB DEFI Whitepaper · Official Download',
+    heroBadge:'Technical Specification & Mechanism Notes',
+    heroTitle:'BOB DEFI Whitepaper',
+    heroDesc:'BOB DEFI Whitepaper v1.2.0 covering Genesis Shareholders, Package Economy, RBS stability module, BOB tokenomics and compliance disclosures.',
+    metaVersion:'Version 1.2.0',
+    metaDate:'December 12, 2026',
+    btnPrimary:'Download Whitepaper',
+    secTitle:'Choose Your Language',
+    secDesc:'Available in 9 languages. Pick the one you are most comfortable with.',
+    featuresTitle:'What’s Inside',
+    f1t:'Technical Specification & Contract Architecture',
+    f1d:'Contract responsibilities, data flow and read-only relationship constraints.',
+    f2t:'Tokenomics & Unlock',
+    f2d:'Fixed supply, allocation table, unlock schedule and sell slippage fee.',
+    f3t:'RBS, LP Deflation & Risk Disclosure',
+    f3d:'Target mechanisms, address isolation, governance parameters and legal notices.',
+    footer:'© 2026 BOB DEFI · All rights reserved',
+    pageUnit:'pages'
+  },
+  'ja': {
+    pageTitle:'BOB DEFI ホワイトペーパー · 公式ダウンロード',
+    heroBadge:'技術仕様とメカニズム解説',
+    heroTitle:'BOB DEFI ホワイトペーパー',
+    heroDesc:'BOB DEFI ホワイトペーパー v1.2.0。Genesis 株主、パッケージ経済、RBS 安定化モジュール、BOB トークノミクス、コンプライアンス開示を収録。',
+    metaVersion:'バージョン 1.2.0',
+    metaDate:'2026年12月12日',
+    btnPrimary:'ホワイトペーパーをダウンロード',
+    secTitle:'言語を選択',
+    secDesc:'9言語で提供しています。お好みの言語でお読みください。',
+    featuresTitle:'収録内容',
+    f1t:'技術仕様とコントラクト構成',
+    f1d:'コントラクトの責務、データフロー、読み取り専用の関係制約。',
+    f2t:'トークノミクスとロック解除',
+    f2d:'固定供給、配分表、ロック解除、売却スリッページ手数料。',
+    f3t:'RBS、LP デフレ、リスク開示',
+    f3d:'目標メカニズム、アドレス分離、ガバナンスパラメータ、法的通知。',
+    footer:'© 2026 BOB DEFI · All rights reserved',
+    pageUnit:'ページ'
+  },
+  'ko': {
+    pageTitle:'BOB DEFI 백서 · 공식 다운로드',
+    heroBadge:'기술 사양 및 메커니즘 설명',
+    heroTitle:'BOB DEFI 백서',
+    heroDesc:'BOB DEFI 백서 v1.2.0. Genesis 주주, 패키지 경제, RBS 안정화 모듈, BOB 토크노믹스 및 규정 준수 공시를 다룹니다.',
+    metaVersion:'버전 1.2.0',
+    metaDate:'2026년 12월 12일',
+    btnPrimary:'백서 다운로드',
+    secTitle:'언어 선택',
+    secDesc:'9개 언어로 제공됩니다. 편하신 언어로 읽어보세요.',
+    featuresTitle:'포함 내용',
+    f1t:'기술 사양 및 계약 아키텍처',
+    f1d:'계약 책임, 데이터 흐름 및 읽기 전용 관계 제약.',
+    f2t:'토크노믹스 및 언락',
+    f2d:'고정 공급, 배분표, 언락 일정 및 매도 슬리피지 수수료.',
+    f3t:'RBS, LP 디플레이션 및 위험 공시',
+    f3d:'목표 메커니즘, 주소 격리, 거버넌스 파라미터 및 법적 고지.',
+    footer:'© 2026 BOB DEFI · 모든 권리 보유',
+    pageUnit:'페이지'
+  },
+  'vi': {
+    pageTitle:'BOB DEFI Sách trắng · Tải chính thức',
+    heroBadge:'Đặc tả kỹ thuật & Ghi chú cơ chế',
+    heroTitle:'BOB DEFI Sách trắng',
+    heroDesc:'Sách trắng BOB DEFI v1.2.0 trình bày Cổ đông Genesis, Kinh tế Gói, mô-đun ổn định RBS, tokenomics BOB và công bố tuân thủ.',
+    metaVersion:'Phiên bản 1.2.0',
+    metaDate:'12/12/2026',
+    btnPrimary:'Tải sách trắng',
+    secTitle:'Chọn ngôn ngữ',
+    secDesc:'Có sẵn 9 ngôn ngữ. Chọn ngôn ngữ bạn thuận tiện nhất.',
+    featuresTitle:'Nội dung bao gồm',
+    f1t:'Đặc tả kỹ thuật & Kiến trúc hợp đồng',
+    f1d:'Trách nhiệm hợp đồng, luồng dữ liệu và ràng buộc quan hệ chỉ đọc.',
+    f2t:'Tokenomics & Mở khóa',
+    f2d:'Nguồn cung cố định, bảng phân bổ, lịch mở khóa và phí trượt giá bán.',
+    f3t:'RBS, giảm phát LP & công bố rủi ro',
+    f3d:'Cơ chế mục tiêu, cô lập địa chỉ, tham số quản trị và tuyên bố pháp lý.',
+    footer:'© 2026 BOB DEFI · Bảo lưu mọi quyền',
+    pageUnit:'trang'
+  },
+  'id': {
+    pageTitle:'Whitepaper BOB DEFI · Unduhan Resmi',
+    heroBadge:'Spesifikasi Teknis & Catatan Mekanisme',
+    heroTitle:'Whitepaper BOB DEFI',
+    heroDesc:'Whitepaper BOB DEFI v1.2.0 mencakup Pemegang Saham Genesis, Ekonomi Paket, modul stabilitas RBS, tokenomics BOB, dan pengungkapan kepatuhan.',
+    metaVersion:'Versi 1.2.0',
+    metaDate:'12 Desember 2026',
+    btnPrimary:'Unduh Whitepaper',
+    secTitle:'Pilih Bahasa',
+    secDesc:'Tersedia dalam 9 bahasa. Pilih yang paling nyaman untuk Anda.',
+    featuresTitle:'Isi Whitepaper',
+    f1t:'Spesifikasi Teknis & Arsitektur Kontrak',
+    f1d:'Tanggung jawab kontrak, aliran data, dan batasan relasi read-only.',
+    f2t:'Tokenomics & Unlock',
+    f2d:'Suplai tetap, tabel alokasi, jadwal unlock, dan biaya slippage penjualan.',
+    f3t:'RBS, Deflasi LP & Pengungkapan Risiko',
+    f3d:'Mekanisme target, isolasi alamat, parameter tata kelola, dan pemberitahuan hukum.',
+    footer:'© 2026 BOB DEFI · Hak cipta dilindungi',
+    pageUnit:'halaman'
+  },
+  'th': {
+    pageTitle:'สมุดปกขาว BOB DEFI · ดาวน์โหลดอย่างเป็นทางการ',
+    heroBadge:'ข้อกำหนดทางเทคนิคและบันทึกกลไก',
+    heroTitle:'สมุดปกขาว BOB DEFI',
+    heroDesc:'สมุดปกขาว BOB DEFI v1.2.0 ครอบคลุมผู้ถือหุ้น Genesis, เศรษฐกิจแพ็กเกจ, โมดูลเสถียรภาพ RBS, โทเคโนมิกส์ BOB และการเปิดเผยการปฏิบัติตามกฎระเบียบ',
+    metaVersion:'เวอร์ชัน 1.2.0',
+    metaDate:'12 ธันวาคม 2569',
+    btnPrimary:'ดาวน์โหลดสมุดปกขาว',
+    secTitle:'เลือกภาษา',
+    secDesc:'มีให้บริการ 9 ภาษา เลือกภาษาที่คุณสะดวกที่สุด',
+    featuresTitle:'เนื้อหาภายใน',
+    f1t:'ข้อกำหนดทางเทคนิคและสถาปัตยกรรมสัญญา',
+    f1d:'หน้าที่สัญญา การไหลของข้อมูล และข้อจำกัดความสัมพันธ์แบบอ่านอย่างเดียว',
+    f2t:'โทเคโนมิกส์และการปลดล็อก',
+    f2d:'อุปทานคงที่ ตารางการจัดสรร กำหนดการปลดล็อก และค่าธรรมเนียมสลิปเปจการขาย',
+    f3t:'RBS, การลดปริมาณ LP และการเปิดเผยความเสี่ยง',
+    f3d:'กลไกเป้าหมาย การแยกที่อยู่ พารามิเตอร์การกำกับดูแล และประกาศทางกฎหมาย',
+    footer:'© 2026 BOB DEFI · สงวนลิขสิทธิ์',
+    pageUnit:'หน้า'
+  },
+  'fil': {
+    pageTitle:'BOB DEFI Whitepaper · Opisyal na Download',
+    heroBadge:'Teknikal na Espesipikasyon at Tala ng Mekanismo',
+    heroTitle:'BOB DEFI Whitepaper',
+    heroDesc:'BOB DEFI Whitepaper v1.2.0 na sumasaklaw sa Genesis Shareholders, Package Economy, RBS stability module, BOB tokenomics, at compliance disclosures.',
+    metaVersion:'Bersyon 1.2.0',
+    metaDate:'Disyembre 12, 2026',
+    btnPrimary:'I-download ang Whitepaper',
+    secTitle:'Pumili ng Wika',
+    secDesc:'Available sa 9 na wika. Piliin ang pinakakomportable sa iyo.',
+    featuresTitle:'Nasa Loob',
+    f1t:'Teknikal na Espesipikasyon at Arkitektura ng Kontrata',
+    f1d:'Mga responsibilidad ng kontrata, daloy ng data, at read-only na relasyon.',
+    f2t:'Tokenomics at Unlock',
+    f2d:'Fixed supply, allocation table, unlock schedule, at sell slippage fee.',
+    f3t:'RBS, LP Deflation at Risk Disclosure',
+    f3d:'Mga target na mekanismo, paghihiwalay ng address, governance parameters, at legal notices.',
+    footer:'© 2026 BOB DEFI · Nakalaan ang lahat ng karapatan',
+    pageUnit:'pahina'
+  }
+};
+
+/* =========================================================
+   3. 逻辑
+   ========================================================= */
+const $ = (id) => document.getElementById(id);
+const langSwitcher = $('langSwitcher');
+const langTrigger = $('langTrigger');
+const langTriggerCode = $('langTriggerCode');
+const langTriggerName = $('langTriggerName');
+const langMenu = $('langMenu');
+const langGrid = $('langGrid');
+const primaryBtn = $('primaryDownload');
+const metaSize = $('metaSize');
+
+const fileFor = (code) => encodeURI(BASE_PATH + FILES[code].file);
+
+function formatFileMeta(code, t){
+  const f = FILES[code];
+  const parts = ['PDF'];
+  if (f.pages) parts.push(`${f.pages} ${t.pageUnit}`);
+  if (f.sizeMB) parts.push(`${f.sizeMB} MB`);
+  if (!f.pages && !f.sizeMB) parts.push('v1.2.0');
+  return parts.join(' · ');
+}
+
+function renderLangMenu(){
+  langMenu.innerHTML = LANGS.map(l => `
+    <button type="button" class="lang-option" role="option" data-code="${l.code}" aria-selected="false">
+      <span class="lang-option-code">${l.short}</span>
+      <span class="lang-option-name">${l.native}</span>
+      <svg class="lang-option-check" width="16" height="16" viewBox="0 0 24 24"
+           fill="none" stroke="currentColor" stroke-width="2.4"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 6L9 17l-5-5"/>
+      </svg>
+    </button>
+  `).join('');
+}
+
+function renderCards(){
+  langGrid.innerHTML = LANGS.map(l => {
+    const f = FILES[l.code];
+    const sub = f.pages ? `PDF · ${f.pages} P` : 'PDF · v1.2.0';
+    return `
+      <a class="lang-card" href="${fileFor(l.code)}"
+         download="${f.file}" hreflang="${l.code}" title="${f.file}">
+        <span class="lang-info">
+          <span class="lang-native">${l.native}</span>
+          <span class="lang-sub">${sub}</span>
+        </span>
+        <span class="lang-arrow" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v13"/><path d="M6 11l6 6 6-6"/><path d="M5 21h14"/>
+          </svg>
+        </span>
+      </a>
+    `;
+  }).join('');
+}
+
+function applyLang(code){
+  const t = I18N[code] || I18N['en'];
+  const lang = LANGS.find(l => l.code === code) || LANGS[0];
+  const f = FILES[code];
+
+  document.documentElement.lang = code;
+  document.title = t.pageTitle;
+
+  document.querySelectorAll('[data-i18n]').forEach(node => {
+    const key = node.getAttribute('data-i18n');
+    if (Object.prototype.hasOwnProperty.call(t, key)) node.textContent = t[key];
+  });
+
+  primaryBtn.href = fileFor(code);
+  primaryBtn.setAttribute('download', f.file);
+  metaSize.textContent = formatFileMeta(code, t);
+
+  langTriggerCode.textContent = lang.short;
+  langTriggerName.textContent = lang.native;
+
+  document.querySelectorAll('.lang-option').forEach(btn => {
+    const selected = btn.dataset.code === code;
+    btn.classList.toggle('is-selected', selected);
+    btn.setAttribute('aria-selected', String(selected));
+  });
+
+  document.querySelectorAll('.lang-card').forEach(card => {
+    card.classList.toggle('is-current', card.getAttribute('hreflang') === code);
+  });
+}
+
+function detectLang(){
+  const nav = (navigator.language || navigator.userLanguage || 'zh-CN').toLowerCase();
+  const rules = [
+    ['zh-tw','zh-TW'], ['zh-hk','zh-TW'], ['zh-mo','zh-TW'],
+    ['zh-cn','zh-CN'], ['zh-sg','zh-CN'], ['zh','zh-CN'],
+    ['ja','ja'], ['ko','ko'], ['vi','vi'],
+    ['id','id'], ['in','id'], ['th','th'],
+    ['fil','fil'], ['tl','fil'], ['en','en']
+  ];
+  for (const [prefix, code] of rules){
+    if (nav.startsWith(prefix)) return code;
+  }
+  return 'zh-CN';
+}
+
+function closeLangMenu(){
+  langSwitcher.classList.remove('open');
+  langTrigger.setAttribute('aria-expanded', 'false');
+}
+
+langTrigger.addEventListener('click', () => {
+  const open = langSwitcher.classList.toggle('open');
+  langTrigger.setAttribute('aria-expanded', String(open));
+});
+
+langMenu.addEventListener('click', (e) => {
+  const btn = e.target.closest('.lang-option');
+  if (!btn) return;
+  applyLang(btn.dataset.code);
+  closeLangMenu();
+});
+
+document.addEventListener('click', (e) => {
+  if (!langSwitcher.contains(e.target)) closeLangMenu();
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeLangMenu();
+});
+
+langGrid.addEventListener('click', (e) => {
+  const card = e.target.closest('.lang-card');
+  if (!card) return;
+  const code = card.getAttribute('hreflang');
+  if (code) applyLang(code);
+});
+
+renderLangMenu();
+renderCards();
+applyLang(detectLang());
+</script>
+</body>
+</html>
